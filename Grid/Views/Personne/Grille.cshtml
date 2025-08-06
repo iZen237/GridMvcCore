@@ -1,0 +1,18 @@
+﻿
+@{
+    ViewBag.Title = "Grille";
+
+}
+@using GridMvc
+@using Microsoft.AspNetCore.Mvc;
+
+
+@model IEnumerable<Grid.Models.Personne>
+
+@Html.Grid(Model).Columns(columns =>
+{
+    columns.Add(p => p.Nom).Filterable();
+    columns.Add(p => p.Prenom);
+    columns.Add(p => p.Age);
+    
+})
